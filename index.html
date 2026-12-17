@@ -3,103 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#079fdf">
-  <meta name="description" content="The official Tien SMP website — rules, server information, creators and community.">
+  <meta name="theme-color" content="#14181d">
+  <meta name="description" content="Tien SMP is a survival multiplayer Minecraft server. Find the server address, rules, team and Discord.">
   <title>Tien SMP — Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="top-stripe"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Tien SMP home" data-page="home">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-      <span>TIEN <b>SMP</b><small>OFFICIAL COMMUNITY</small></span>
-    </a>
-    <div class="header-right">
-      <span class="status-dot"></span><span class="status-text">SURVIVAL • COMMUNITY • ADVENTURE</span>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    </div>
+  <header class="top">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Tien SMP</a>
+    <p>Survival, community, adventure</p>
   </header>
 
-  <nav class="nav-wrap" aria-label="Main navigation">
-    <div class="nav-inner">
-      <button class="nav-tab active" data-page="home"><span>01</span> Home</button>
-      <button class="nav-tab" data-page="rules"><span>02</span> Rules</button>
-      <button class="nav-tab" data-page="about"><span>03</span> About</button>
-      <button class="nav-tab" data-page="creators"><span>04</span> Creators</button>
-      <button class="nav-tab" data-page="join"><span>05</span> Join</button>
-      <button class="nav-tab nav-discord" data-page="discord"><span>06</span> Discord <i>↗</i></button>
-    </div>
-  </nav>
-
-  <main id="main-content">
-    <section class="page active" id="page-home" aria-labelledby="home-title">
+  <main>
+    <section class="page" id="page-home" aria-labelledby="home-title">
       <div class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT ADVENTURE STARTS HERE</p>
-          <h1 id="home-title">TIEN SMP<span class="title-period">.</span></h1>
-          <p class="hero-lead">A world to build. A community to shape. <strong>Your story starts here.</strong></p>
-          <div class="hero-actions">
-            <button class="button button-dark" data-go="join">JOIN THE SERVER <span>→</span></button>
-            <button class="button button-light" data-go="rules">READ THE RULES</button>
-          </div>
-          <div class="hero-foot"><span class="mini-square"></span> OFFICIAL TIEN SMP WEBSITE <span class="foot-divider">/</span> EST. <span id="year">2026</span></div>
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="hero-text">
+          <h1 id="home-title">Tien SMP</h1>
+          <p>A world to build. A community to shape. Your story starts here.</p>
         </div>
-        <div class="hero-art" aria-label="Decorative geometric artwork">
-          <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
-          <div class="art-cross">+</div><div class="art-block"><div class="block-top"></div><div class="block-side"></div></div>
-          <div class="art-label label-top">BUILD<br>YOUR WORLD</div>
-          <div class="art-label label-bottom">TIEN SMP<br><b>COMMUNITY</b></div>
-          <div class="art-number">01<span> / 06</span></div>
+        <div class="hero-join">
+          <div class="ip"><code data-ip></code><button class="btn" data-copy type="button">Copy IP</button></div>
+          <a class="hero-link" href="#join">How to join</a>
         </div>
       </div>
-      <div class="quick-grid">
-        <button class="quick-card" data-go="rules"><span class="quick-index">01 / GUIDELINES</span><span class="quick-icon">✳</span><strong>Know the rules</strong><small>Keep the world fun for everyone.</small><span class="quick-arrow">↗</span></button>
-        <button class="quick-card" data-go="about"><span class="quick-index">02 / OUR STORY</span><span class="quick-icon">◈</span><strong>Discover Tien SMP</strong><small>Find out what this server is about.</small><span class="quick-arrow">↗</span></button>
-        <button class="quick-card" data-go="join"><span class="quick-index">03 / GET IN</span><span class="quick-icon">⌁</span><strong>Join the adventure</strong><small>Get the server address and connect.</small><span class="quick-arrow">↗</span></button>
+      <div class="trio">
+        <a class="panel" href="#rules"><h2>Play fair.</h2><p>A few short rules keep the world fun for everyone.</p></a>
+        <a class="panel" href="#about"><h2>Build big.</h2><p>Find out what Tien SMP is about.</p></a>
+        <a class="panel" href="#discord"><h2>Make memories.</h2><p>Join the Discord and meet the other players.</p></a>
       </div>
-      <div class="bottom-note"><span>PLAY FAIR.</span><span>BUILD BIG.</span><span>MAKE MEMORIES.</span></div>
     </section>
 
-    <section class="page" id="page-rules" aria-labelledby="rules-title">
-      <div class="page-heading"><p class="eyebrow">THE FOUNDATION OF OUR COMMUNITY</p><h1 id="rules-title">SERVER RULES<span class="title-period">.</span></h1><p class="page-intro">Please read and follow these guidelines when playing on Tien SMP.</p></div>
-      <div class="notice"><b>PLEASE NOTE</b><span>Replace the sample text below with your server's official rules before publishing.</span></div>
-      <div class="rule-list">
-        <article class="rule-row"><span class="rule-no">01</span><div><h2>Respect everyone</h2><p>Be respectful to other players. Harassment, bullying and hateful behavior have no place here.</p></div><span class="rule-symbol">✳</span></article>
-        <article class="rule-row"><span class="rule-no">02</span><div><h2>Play fair</h2><p>Do not use cheats, hacked clients, exploits or unfair advantages.</p></div><span class="rule-symbol">◇</span></article>
-        <article class="rule-row"><span class="rule-no">03</span><div><h2>Respect builds and property</h2><p>Do not grief, steal from, or damage another player's property without permission.</p></div><span class="rule-symbol">▧</span></article>
-        <article class="rule-row"><span class="rule-no">04</span><div><h2>Keep chat appropriate</h2><p>Keep messages friendly and do not spam or advertise without permission.</p></div><span class="rule-symbol">⌁</span></article>
-      </div>z
-      <p class="fine-print">These are starter examples. The server owner should confirm the final rules and punishments.</p>
+    <section class="page wrap" id="page-rules" aria-labelledby="rules-title" hidden>
+      <h1 class="title" id="rules-title">Server rules</h1>
+      <p class="lead">Please read and follow these guidelines when playing on Tien SMP.</p>
+      <ol class="rules">
+        <li><div><h2>Respect everyone</h2><p>Be respectful to other players. Harassment, bullying and hateful behavior have no place here.</p></div></li>
+        <li><div><h2>Play fair</h2><p>Do not use cheats, hacked clients, exploits or unfair advantages.</p></div></li>
+        <li><div><h2>Respect builds and property</h2><p>Do not grief, steal from, or damage another player's property without permission.</p></div></li>
+        <li><div><h2>Keep chat appropriate</h2><p>Keep messages friendly and do not spam or advertise without permission.</p></div></li>
+      </ol>
     </section>
 
-    <section class="page" id="page-about" aria-labelledby="about-title">
-      <div class="page-heading"><p class="eyebrow">A LITTLE ABOUT OUR WORLD</p><h1 id="about-title">ABOUT TIEN SMP<span class="title-period">.</span></h1><p class="page-intro">A place for players to explore, create and make their own stories.</p></div>
-      <div class="about-layout"><div class="about-big">ONE WORLD.<br><span>ENDLESS</span><br>POSSIBILITIES<span class="title-period">.</span></div><div class="about-panel"><span class="panel-tag">THE SERVER</span><h2>More than just survival.</h2><p>Add your server's story here: when it started, what makes it unique, what players can do, and what kind of community you want to build.</p><div class="about-stats"><div><b>TIEN SMP</b><small>SERVER</small></div><div><b>COMMUNITY</b><small>TOGETHER</small></div></div></div></div>
+    <section class="page wrap" id="page-commands" aria-labelledby="commands-title" hidden>
+      <h1 class="title" id="commands-title">Commands</h1>
+      <p class="lead">Everything you can type in chat on Tien SMP.</p>
+      <ul class="cmds">
+        <li><code>/rtp</code><p>Teleports to a random safe spot, with a 3-second countdown (30s cooldown)</p></li>
+        <li><code>/rtp cancel</code><p>Stops a running <code>/rtp</code> search</p></li>
+        <li><code>/spawn</code><p>Teleports to the lobby at -79 115 -780</p></li>
+        <li><code>/tpa &lt;player&gt;</code><p>Asks to teleport to that player</p></li>
+        <li><code>/tpahere &lt;player&gt;</code><p>Asks that player to teleport to you</p></li>
+        <li><code>/tpaccept</code><p>Accepts the most recent teleport request sent to you</p></li>
+        <li><code>/tpdeny</code><p>Denies the most recent teleport request sent to you</p></li>
+        <li><code>/sethome [name] [yes/no]</code><p>Saves your position (name defaults to <code>home</code>); <code>yes</code> overwrites an existing home, <code>no</code> cancels</p></li>
+        <li><code>/home [name]</code><p>Teleports to a home (without a name it goes to your only home, or <code>home</code>, or lists your homes)</p></li>
+        <li><code>/delhome &lt;name&gt;</code><p>Deletes a home</p></li>
+        <li><code>/Tcoins</code><p>Shows your balance (also works as <code>/tcoins</code>)</p></li>
+        <li><code>/Tcoins earn</code><p>Lists the ways to earn Tcoins</p></li>
+        <li><code>/daily</code><p>Claims 100 Tcoins, once every 24 hours</p></li>
+        <li><code>/pay &lt;player&gt; &lt;amount&gt;</code><p>Sends Tcoins to another player</p></li>
+        <li><code>/website</code><p>Sends a clickable link to the server website</p></li>
+      </ul>
     </section>
 
-    <section class="page" id="page-creators" aria-labelledby="creators-title">
-      <div class="page-heading"><p class="eyebrow">THE PEOPLE BEHIND THE WORLD</p><h1 id="creators-title">CREATORS<span class="title-period">.</span></h1><p class="page-intro">Meet the people who help bring Tien SMP to life.</p></div>
-      <div class="creator-grid">
-        <article class="creator-card creator-feature"><span class="creator-number">01</span><div class="creator-avatar">✦</div><div><span class="panel-tag">OWNER</span><h2>Tien</h2><p>Me.</p></div></article>
-        <article class="creator-card"><span class="creator-number">02</span><div class="creator-avatar">◇</div><div><span class="panel-tag">Copyright checker</span><h2>Mimi</h2><p>Some kind of admin i think</p></div></article>
-        <article class="creator-card"><span class="creator-number">03</span><div class="creator-avatar">▧</div><div><span class="panel-tag">Testor</span><h2>Not choosen</h2><p>NULL</p></div></article>
+    <section class="page wrap" id="page-about" aria-labelledby="about-title" hidden>
+      <h1 class="title" id="about-title">About Tien SMP</h1>
+      <p class="lead">A place for players to explore, create and make their own stories.</p>
+      <div class="about">
+        <p class="big">One world.<br>Endless possibilities.</p>
+        <div class="panel"><h2>More than just survival.</h2><p>Tien SMP is a survival multiplayer server run by Tien and a small team. Explore the world, build what you imagine, and play alongside the community.</p></div>
       </div>
-      <p class="fine-print">Replace the placeholder names and descriptions with your actual team members.</p>
     </section>
 
-    <section class="page" id="page-join" aria-labelledby="join-title">
-      <div class="page-heading"><p class="eyebrow">READY TO ENTER THE WORLD?</p><h1 id="join-title">JOIN TIEN SMP<span class="title-period">.</span></h1><p class="page-intro">A few steps stand between you and your next adventure.</p></div>
-      <div class="join-card"><div class="join-card-top"><span class="panel-tag">MINECRAFT SERVER ADDRESS</span><span class="join-live"><i></i> READY WHEN YOU ARE</span></div><div class="server-address" id="server-ip">YOUR-SERVER-IP-HERE</div><button class="button button-dark copy-button" id="copy-ip">COPY SERVER IP <span>▣</span></button><p class="copy-feedback" id="copy-feedback" aria-live="polite">Replace the placeholder with your real server IP.</p><div class="join-instructions"><div><b>01</b><span>Open Minecraft</span></div><div><b>02</b><span>Choose Multiplayer</span></div><div><b>03</b><span>Add Server and connect</span></div></div></div>
+    <section class="page wrap" id="page-creators" aria-labelledby="creators-title" hidden>
+      <h1 class="title" id="creators-title">Creators</h1>
+      <p class="lead">Meet the people who help bring Tien SMP to life.</p>
+      <div class="people">
+        <article class="panel"><div class="avatar a1" aria-hidden="true">T</div><h2>Tien</h2><p class="role">Owner</p><p>Me.</p></article>
+        <article class="panel"><div class="avatar a2" aria-hidden="true">M</div><h2>Mimi</h2><p class="role">Copyright checker</p><p>Some kind of admin i think</p></article>
+        <article class="panel"><div class="avatar a3" aria-hidden="true">?</div><h2>Not chosen</h2><p class="role">Tester</p><p>NULL</p></article>
+      </div>
     </section>
 
-    <section class="page" id="page-discord" aria-labelledby="discord-title">
-      <div class="page-heading"><p class="eyebrow">STAY CONNECTED</p><h1 id="discord-title">OUR DISCORD<span class="title-period">.</span></h1><p class="page-intro">Chat with the community, get updates and keep up with the server.</p></div>
-      <div class="discord-panel"><div class="discord-symbol">◉</div><div><span class="panel-tag">TIEN SMP COMMUNITY</span><h2>Continue the conversation.</h2><p>Join the official Discord to meet other players and hear the latest news.</p><a class="button button-dark discord-link" id="discord-link" href="#" target="_blank" rel="noopener">JOIN OUR DISCORD <span>↗</span></a><small class="placeholder-hint">Add your Discord invite URL in script.js.</small></div></div>
+    <section class="page wrap" id="page-join" aria-labelledby="join-title" hidden>
+      <h1 class="title" id="join-title">Join Tien SMP</h1>
+      <p class="lead">A few steps stand between you and your next adventure.</p>
+      <div class="panel join">
+        <p class="role">Minecraft server address</p>
+        <p class="address" data-ip></p>
+        <button class="btn" data-copy type="button">Copy IP</button>
+        <ol class="steps">
+          <li>Open Minecraft</li>
+          <li>Choose Multiplayer</li>
+          <li>Add Server and paste the address</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="page wrap" id="page-discord" aria-labelledby="discord-title" hidden>
+      <h1 class="title" id="discord-title">Our Discord</h1>
+      <p class="lead">Chat with the community, get updates and keep up with the server.</p>
+      <div class="panel">
+        <h2>Continue the conversation.</h2>
+        <p>Join the official Discord to meet other players and hear the latest news.</p>
+        <a class="btn" id="discord-link" href="#" target="_blank" rel="noopener">Join our Discord</a>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer"><a href="#home" data-page="home">TIEN SMP<span>.</span></a><span>UNOFFICIAL? NO. THIS IS THE OFFICIAL SERVER WEBSITE.</span><span>© <span id="footer-year">2026</span> TIEN SMP</span></footer>
+  <footer class="foot"><span>© <span id="year">2026</span> Tien SMP</span><span>Not affiliated with Mojang or Microsoft.</span></footer>
+
+  <nav class="hotbar" aria-label="Main">
+    <a class="slot" href="#home" data-page="home"><svg data-icon="home" aria-hidden="true"></svg><span>Home</span></a>
+    <a class="slot" href="#rules" data-page="rules"><svg data-icon="rules" aria-hidden="true"></svg><span>Rules</span></a>
+    <a class="slot" href="#commands" data-page="commands"><svg data-icon="commands" aria-hidden="true"></svg><span>Commands</span></a>
+    <a class="slot" href="#about" data-page="about"><svg data-icon="about" aria-hidden="true"></svg><span>About</span></a>
+    <a class="slot" href="#creators" data-page="creators"><svg data-icon="creators" aria-hidden="true"></svg><span>Creators</span></a>
+    <a class="slot" href="#join" data-page="join"><svg data-icon="join" aria-hidden="true"></svg><span>Join</span></a>
+    <a class="slot" href="#discord" data-page="discord"><svg data-icon="discord" aria-hidden="true"></svg><span>Discord</span></a>
+  </nav>
   <script src="script.js"></script>
 </body>
 </html>
