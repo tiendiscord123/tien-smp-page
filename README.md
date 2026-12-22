@@ -3,12 +3,12 @@
 Static site: pixel-world hero, hotbar-style navigation, no build tools.
 
 ## Files
-- `index.html` — all pages (home, rules, commands, about, creators, join, discord)
+- `index.html` — all pages (home, rules, commands, about, creators, join, discord, support)
 - `style.css` — design
 - `script.js` — page routing, pixel landscape, hotbar icons, copy-IP button
 
 ## Settings
-Open `script.js` and edit `SITE_CONFIG` (`serverIP`, `discordInvite`).
+Open `script.js` and edit `SITE_CONFIG` (`serverIP`, `discordInvite`, `supportEmail`).
 
 ## Preview
 Open `index.html` in a browser.

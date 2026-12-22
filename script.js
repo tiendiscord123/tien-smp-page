@@ -1,7 +1,8 @@
 // Tien SMP Website Configuration
 const SITE_CONFIG = {
   serverIP: "cheerleader-sweet.tun.ply.gg",
-  discordInvite: "https://discord.gg/6kV5Tzkcs8"
+  discordInvite: "https://discord.gg/6kV5Tzkcs8",
+  supportEmail: "iscoolmimi76@gmail.com"
 };
 
 const $ = (s) => document.querySelector(s);
@@ -15,6 +16,7 @@ const ICONS = {
   about:    ["..####..", ".#.##.#.", "#.####.#", "########", "########", "#.####.#", ".#.##.#.", "..####.."],
   creators: ["..####..", "..####..", "..####..", "...##...", ".######.", "########", "########", "########"],
   join:     ["....#...", "....##..", "#######.", "########", "########", "#######.", "....##..", "....#..."],
+  support:  ["........", "########", "##....##", "#.#..#.#", "#..##..#", "#......#", "#......#", "########"],
   discord:  [".######.", "########", "########", "########", "########", ".######.", "..##....", ".#......"]
 };
 
@@ -133,12 +135,16 @@ $$("[data-copy]").forEach((btn) => {
   const label = btn.textContent;
   btn.addEventListener("click", async () => {
     let msg = "Copied!";
-    try { await navigator.clipboard.writeText(SITE_CONFIG.serverIP); }
+    try { await navigator.clipboard.writeText(btn.dataset.copy === "email" ? SITE_CONFIG.supportEmail : SITE_CONFIG.serverIP); }
     catch { msg = "Copy by hand"; }
     btn.textContent = msg;
     setTimeout(() => { btn.textContent = label; }, 1800);
   });
 });
+
+// ---------- Support email ----------
+$$("[data-email]").forEach((el) => { el.textContent = SITE_CONFIG.supportEmail; });
+$("#mail-link").href = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent("Tien SMP support")}`;
 
 // ---------- Discord ----------
 $("#discord-link").href = SITE_CONFIG.discordInvite;
