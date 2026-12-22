@@ -83,12 +83,29 @@ function drawScene() {
   }
 }
 
+// ---------- 404: Mimi guesses why it failed ----------
+const GUESSES = [
+  "Maybe you typed the link wrong.",
+  "Maybe Tien deleted the page and forgot to tell anyone.",
+  "Maybe the page got lost in a cave.",
+  "Maybe a creeper blew it up.",
+  "Maybe the page is on vacation."
+];
+let lastGuess = -1;
+function newGuess() {
+  let i;
+  do { i = Math.floor(Math.random() * GUESSES.length); } while (i === lastGuess);
+  lastGuess = i;
+  $("#guess").textContent = GUESSES[i];
+}
+$("#guess-btn").addEventListener("click", newGuess);
+
 // ---------- Page routing (#home, #rules, ...) ----------
 const pages = $$(".page").map((p) => p.id.replace("page-", ""));
 
 function route() {
   const hash = location.hash.slice(1);
-  const page = pages.includes(hash) ? hash : "home";
+  const page = !hash ? "home" : pages.includes(hash) ? hash : "404";
   $$(".page").forEach((s) => { s.hidden = s.id !== `page-${page}`; });
   $$(".slot").forEach((s) => {
     if (s.dataset.page === page) s.setAttribute("aria-current", "page");
@@ -96,7 +113,8 @@ function route() {
   });
   document.title = page === "home"
     ? "Tien SMP — Official Website"
-    : `${page[0].toUpperCase() + page.slice(1)} — Tien SMP`;
+    : `${page === "404" ? "404" : page[0].toUpperCase() + page.slice(1)} — Tien SMP`;
+  if (page === "404") newGuess();
   window.scrollTo(0, 0);
   if (page === "home") drawScene();
 }
