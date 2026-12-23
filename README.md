@@ -1,11 +1,11 @@
 # Tien SMP Website
 
-Static site: pixel-world hero, hotbar-style navigation, no build tools.
+Static site: modern dark design with a pixel night-landscape hero, no build tools.
 
 ## Files
 - `index.html` — all pages (home, rules, commands, about, creators, join, discord, support)
 - `style.css` — design
-- `script.js` — page routing, pixel landscape, hotbar icons, copy-IP button
+- `script.js` — page routing, pixel landscape, mobile menu, command search, copy buttons
 
 ## Settings
 Open `script.js` and edit `SITE_CONFIG` (`serverIP`, `discordInvite`, `supportEmail`).

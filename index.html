@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14181d">
+  <meta name="theme-color" content="#0b1220">
   <meta name="description" content="Tien SMP is a survival multiplayer Minecraft server. Find the server address, rules, team and Discord.">
   <title>Tien SMP — Official Website</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,32 +11,49 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Tien SMP</a>
-    <p>Survival, community, adventure</p>
+  <header class="nav-bar">
+    <div class="nav-in">
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Tien SMP</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#rules" data-page="rules">Rules</a>
+        <a href="#commands" data-page="commands">Commands</a>
+        <a href="#about" data-page="about">About</a>
+        <a href="#creators" data-page="creators">Creators</a>
+        <a href="#join" data-page="join">Join</a>
+        <a href="#support" data-page="support">Support</a>
+        <a class="nav-cta" href="#discord" data-page="discord">Discord</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="page" id="page-home" aria-labelledby="home-title">
       <div class="hero">
         <canvas id="scene" aria-hidden="true"></canvas>
-        <div class="hero-text">
+        <div class="hero-in">
+          <span class="pill"><i></i>Survival · Community · Adventure</span>
           <h1 id="home-title">Tien SMP</h1>
-          <p>A world to build. A community to shape. Your story starts here.</p>
-        </div>
-        <div class="hero-join">
+          <p class="tag">A world to build. A community to shape. Your story starts here.</p>
           <div class="ip"><code data-ip></code><button class="btn" data-copy type="button">Copy IP</button></div>
-          <a class="hero-link" href="#join">How to join</a>
+          <div class="hero-actions"><a class="btn" href="#join">How to join</a><a class="btn ghost" href="#discord">Join the Discord</a></div>
         </div>
       </div>
-      <div class="trio">
-        <a class="panel" href="#rules"><h2>Play fair.</h2><p>A few short rules keep the world fun for everyone.</p></a>
-        <a class="panel" href="#about"><h2>Build big.</h2><p>Find out what Tien SMP is about.</p></a>
-        <a class="panel" href="#discord"><h2>Make memories.</h2><p>Join the Discord and meet the other players.</p></a>
+      <div class="block">
+        <div class="trio">
+          <a class="panel" href="#rules"><p class="role">Rules</p><h2>Play fair.</h2><p>A few short rules keep the world fun for everyone.</p></a>
+          <a class="panel" href="#about"><p class="role">About</p><h2>Build big.</h2><p>Find out what Tien SMP is about.</p></a>
+          <a class="panel" href="#discord"><p class="role">Discord</p><h2>Make memories.</h2><p>Join the Discord and meet the other players.</p></a>
+        </div>
+      </div>
+      <div class="block">
+        <div class="sec-head"><h2>How to join</h2><a href="#join">Full guide →</a></div>
+        <ol class="steps"><li>Open Minecraft</li><li>Choose Multiplayer</li><li>Add Server and paste the address</li></ol>
       </div>
     </section>
 
@@ -54,6 +71,7 @@
     <section class="page wrap" id="page-commands" aria-labelledby="commands-title" hidden>
       <h1 class="title" id="commands-title">Commands</h1>
       <p class="lead">Everything you can type in chat on Tien SMP.</p>
+      <input class="search" id="cmd-search" type="search" placeholder="Search commands" aria-label="Search commands">
       <ul class="cmds">
         <li><code>/rtp</code><p>Teleports to a random safe spot, with a 3-second countdown (30s cooldown)</p></li>
         <li><code>/rtp cancel</code><p>Stops a running <code>/rtp</code> search</p></li>
@@ -71,6 +89,7 @@
         <li><code>/pay &lt;player&gt; &lt;amount&gt;</code><p>Sends Tcoins to another player</p></li>
         <li><code>/website</code><p>Sends a clickable link to the server website</p></li>
       </ul>
+      <p class="empty" id="cmd-empty" hidden>No commands match your search.</p>
     </section>
 
     <section class="page wrap" id="page-about" aria-labelledby="about-title" hidden>
@@ -133,25 +152,15 @@
         <p class="address" data-email></p>
         <div class="row"><a class="btn" id="mail-link" href="#">Send email</a><button class="btn" data-copy="email" type="button">Copy email</button></div>
       </div>
-      <div class="people">
+      <div class="people two">
         <article class="panel"><h2>Contacting us</h2><p>Questions, problems or something to report? Send us an email and tell us what's going on.</p></article>
         <article class="panel"><h2>Appealing</h2><p>If you want a decision reviewed, include your Minecraft username, what happened and when, and why you think it should be looked at again.</p></article>
       </div>
     </section>
   </main>
 
-  <footer class="foot"><span>© <span id="year">2026</span> Tien SMP</span><span>Not affiliated with Mojang or Microsoft.</span></footer>
+  <footer class="foot"><div class="foot-in"><span>© <span id="year">2026</span> Tien SMP</span><span>Not affiliated with Mojang or Microsoft.</span></div></footer>
 
-  <nav class="hotbar" aria-label="Main">
-    <a class="slot" href="#home" data-page="home"><svg data-icon="home" aria-hidden="true"></svg><span>Home</span></a>
-    <a class="slot" href="#rules" data-page="rules"><svg data-icon="rules" aria-hidden="true"></svg><span>Rules</span></a>
-    <a class="slot" href="#commands" data-page="commands"><svg data-icon="commands" aria-hidden="true"></svg><span>Commands</span></a>
-    <a class="slot" href="#about" data-page="about"><svg data-icon="about" aria-hidden="true"></svg><span>About</span></a>
-    <a class="slot" href="#creators" data-page="creators"><svg data-icon="creators" aria-hidden="true"></svg><span>Creators</span></a>
-    <a class="slot" href="#join" data-page="join"><svg data-icon="join" aria-hidden="true"></svg><span>Join</span></a>
-    <a class="slot" href="#discord" data-page="discord"><svg data-icon="discord" aria-hidden="true"></svg><span>Discord</span></a>
-    <a class="slot" href="#support" data-page="support"><svg data-icon="support" aria-hidden="true"></svg><span>Support</span></a>
-  </nav>
   <script src="script.js"></script>
 </body>
 </html>
