@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#080d18">
   <meta name="description" content="Tien SMP is a survival multiplayer Minecraft server. Find the server address, rules, team and Discord.">
   <title>Tien SMP — Official Website</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,6 +27,7 @@
         <a href="#creators" data-page="creators">Creators</a>
         <a href="#join" data-page="join">Join</a>
         <a href="#support" data-page="support">Support</a>
+        <a class="nav-account" id="nav-account" href="#login" data-page="login">Log in</a>
         <a class="nav-cta" href="#discord" data-page="discord">Discord</a>
       </nav>
     </div>
@@ -45,15 +46,18 @@
         </div>
       </div>
       <div class="block">
-        <div class="trio">
+        <div class="bento">
+          <div class="panel b-join">
+            <p class="role">Get started</p>
+            <h2>Join in three steps.</h2>
+            <ol class="steps mini"><li>Open Minecraft</li><li>Choose Multiplayer</li><li>Add Server and paste the address</li></ol>
+            <a class="btn" href="#join">Full join guide</a>
+          </div>
           <a class="panel" href="#rules"><p class="role">Rules</p><h2>Play fair.</h2><p>A few short rules keep the world fun for everyone.</p></a>
           <a class="panel" href="#about"><p class="role">About</p><h2>Build big.</h2><p>Find out what Tien SMP is about.</p></a>
-          <a class="panel" href="#discord"><p class="role">Discord</p><h2>Make memories.</h2><p>Join the Discord and meet the other players.</p></a>
+          <a class="panel" href="#commands"><p class="role">Commands</p><h2>Type less.</h2><p>Teleport, set homes and earn Tcoins.</p></a>
+          <a class="panel b-hot" href="#discord"><p class="role">Discord</p><h2>Make memories.</h2><p>Join the Discord and meet the other players.</p></a>
         </div>
-      </div>
-      <div class="block">
-        <div class="sec-head"><h2>How to join</h2><a href="#join">Full guide →</a></div>
-        <ol class="steps"><li>Open Minecraft</li><li>Choose Multiplayer</li><li>Add Server and paste the address</li></ol>
       </div>
     </section>
 
@@ -155,6 +159,59 @@
       <div class="people two">
         <article class="panel"><h2>Contacting us</h2><p>Questions, problems or something to report? Send us an email and tell us what's going on.</p></article>
         <article class="panel"><h2>Appealing</h2><p>If you want a decision reviewed, include your Minecraft username, what happened and when, and why you think it should be looked at again.</p></article>
+      </div>
+    </section>
+    <section class="page wrap" id="page-login" aria-labelledby="login-title" hidden>
+      <h1 class="title" id="login-title">Account</h1>
+      <p class="lead">Log in or create an account to set up your profile.</p>
+      <div class="panel auth">
+        <div class="seg" role="group" aria-label="Log in or sign up">
+          <button type="button" id="tab-login" aria-pressed="true">Log in</button>
+          <button type="button" id="tab-signup" aria-pressed="false">Sign up</button>
+        </div>
+        <form class="form" id="login-form" novalidate>
+          <label class="field">Username<input class="inp" name="username" autocomplete="username" required></label>
+          <label class="field">Password<input class="inp" name="password" type="password" autocomplete="current-password" required></label>
+          <p class="msg" id="login-msg" role="alert"></p>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+        <form class="form" id="signup-form" hidden novalidate>
+          <label class="field">Username<input class="inp" name="username" autocomplete="username" maxlength="16" required></label>
+          <label class="field">Display name <span>(optional)</span><input class="inp" name="display" autocomplete="nickname" maxlength="24"></label>
+          <label class="field">Password<input class="inp" name="password" type="password" autocomplete="new-password" required></label>
+          <label class="field">Confirm password<input class="inp" name="pw2" type="password" autocomplete="new-password" required></label>
+          <p class="msg" id="signup-msg" role="alert"></p>
+          <button class="btn" type="submit">Create account</button>
+        </form>
+        <p class="note">For now, accounts are saved in this browser only and are not shared between devices. Don't reuse an important password.</p>
+      </div>
+    </section>
+
+    <section class="page wrap" id="page-account" aria-labelledby="account-title" hidden>
+      <h1 class="title" id="account-title">Your account</h1>
+      <p class="lead" id="acct-lead"></p>
+      <div class="acct">
+        <form class="panel form" id="profile-form" novalidate>
+          <h2>Profile</h2>
+          <label class="field">Username<input class="inp" name="username" autocomplete="username" maxlength="16" required></label>
+          <label class="field">Display name<input class="inp" name="display" autocomplete="nickname" maxlength="24" required></label>
+          <label class="field">Minecraft username <span>(optional)</span><input class="inp" name="mc" maxlength="16" autocomplete="off"></label>
+          <p class="msg" id="profile-msg" role="alert"></p>
+          <button class="btn" type="submit">Save changes</button>
+        </form>
+        <form class="panel form" id="password-form" novalidate>
+          <h2>Password</h2>
+          <label class="field">Current password<input class="inp" name="current" type="password" autocomplete="current-password" required></label>
+          <label class="field">New password<input class="inp" name="password" type="password" autocomplete="new-password" required></label>
+          <label class="field">Confirm new password<input class="inp" name="pw2" type="password" autocomplete="new-password" required></label>
+          <p class="msg" id="password-msg" role="alert"></p>
+          <button class="btn" type="submit">Change password</button>
+        </form>
+        <div class="panel">
+          <h2>Session</h2>
+          <p>Log out of this browser, or delete your account for good.</p>
+          <div class="row"><button class="btn ghost" id="logout-btn" type="button">Log out</button><button class="btn danger" id="delete-btn" type="button">Delete account</button></div>
+        </div>
       </div>
     </section>
   </main>

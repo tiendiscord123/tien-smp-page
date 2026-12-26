@@ -78,6 +78,10 @@ const pages = $$(".page").map((p) => p.id.replace("page-", ""));
 function route() {
   const hash = location.hash.slice(1);
   const page = !hash ? "home" : pages.includes(hash) ? hash : "404";
+  const signedIn = !!getMe();
+  if (page === "account" && !signedIn) { location.replace("#login"); return; }
+  if (page === "login" && signedIn) { location.replace("#account"); return; }
+  updateNav();
   $$(".page").forEach((s) => { s.hidden = s.id !== `page-${page}`; });
   $$("#nav a").forEach((s) => {
     if (s.dataset.page === page) s.setAttribute("aria-current", "page");
@@ -87,6 +91,7 @@ function route() {
     ? "Tien SMP — Official Website"
     : `${page === "404" ? "404" : page[0].toUpperCase() + page.slice(1)} — Tien SMP`;
   if (page === "404") newGuess();
+  if (page === "account") renderAccount();
   closeMenu();
   window.scrollTo(0, 0);
   if (page === "home") drawScene();
@@ -110,6 +115,15 @@ $("#cmd-search").addEventListener("input", (e) => {
     if (match) n++;
   });
   $("#cmd-empty").hidden = n > 0;
+});
+
+// cursor glow on cards
+document.addEventListener("pointermove", (e) => {
+  const p = e.target.closest && e.target.closest(".panel");
+  if (!p) return;
+  const b = p.getBoundingClientRect();
+  p.style.setProperty("--mx", e.clientX - b.left + "px");
+  p.style.setProperty("--my", e.clientY - b.top + "px");
 });
 
 window.addEventListener("hashchange", route);
@@ -139,6 +153,133 @@ $("#mail-link").href = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURICo
 
 // ---------- Discord ----------
 $("#discord-link").href = SITE_CONFIG.discordInvite;
+
+// ---------- Accounts (saved in this browser only) ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("tiensmp:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("tiensmp:" + k, JSON.stringify(v)); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem("tiensmp:" + k); } catch { /* ignore */ } }
+};
+const USER_RE = /^[A-Za-z0-9_]{3,16}$/;
+const getUsers = () => store.get("users", {});
+const saveUsers = (u) => store.set("users", u);
+function getMe() {
+  const id = store.get("session", null), rec = id && getUsers()[id];
+  return rec ? { id, rec } : null;
+}
+function say(el, text, ok) { el.textContent = text; el.classList.toggle("ok", !!ok); }
+
+async function hashPw(pw, saltB64) {
+  const salt = saltB64 ? Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0)) : crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 120000, hash: "SHA-256" }, key, 256);
+  const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  return { salt: b64(salt), hash: b64(bits) };
+}
+const canHash = () => !!(window.crypto && crypto.subtle);
+
+function updateNav() {
+  const me = getMe(), a = $("#nav-account");
+  a.href = me ? "#account" : "#login";
+  a.dataset.page = me ? "account" : "login";
+  a.textContent = me ? me.rec.display : "Log in";
+}
+
+function authTab(t) {
+  ["login", "signup"].forEach((n) => {
+    $(`#${n}-form`).hidden = n !== t;
+    $(`#tab-${n}`).setAttribute("aria-pressed", String(n === t));
+  });
+}
+$("#tab-login").addEventListener("click", () => authTab("login"));
+$("#tab-signup").addEventListener("click", () => authTab("signup"));
+
+$("#signup-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, msg = $("#signup-msg");
+  const username = f.username.value.trim(), display = f.display.value.trim() || username, pw = f.password.value;
+  if (!USER_RE.test(username)) return say(msg, "Username must be 3–16 letters, numbers or underscores.");
+  if (display.length > 24) return say(msg, "Display name can be up to 24 characters.");
+  if (pw.length < 8) return say(msg, "Password must be at least 8 characters.");
+  if (pw !== f.pw2.value) return say(msg, "Passwords don't match.");
+  if (!canHash()) return say(msg, "This page needs a secure (https) connection to create accounts.");
+  const users = getUsers(), id = username.toLowerCase();
+  if (users[id]) return say(msg, "That username is taken.");
+  users[id] = { username, display, mc: "", created: Date.now(), ...(await hashPw(pw)) };
+  if (!saveUsers(users) || !store.set("session", id)) return say(msg, "Couldn't save. Is browser storage blocked?");
+  f.reset(); say(msg, "");
+  location.hash = "#account";
+});
+
+$("#login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, msg = $("#login-msg"), bad = "Wrong username or password.";
+  const id = f.username.value.trim().toLowerCase(), u = getUsers()[id];
+  if (!canHash()) return say(msg, "This page needs a secure (https) connection to log in.");
+  if (!u) return say(msg, bad);
+  if ((await hashPw(f.password.value, u.salt)).hash !== u.hash) return say(msg, bad);
+  if (!store.set("session", id)) return say(msg, "Couldn't save. Is browser storage blocked?");
+  f.reset(); say(msg, "");
+  location.hash = "#account";
+});
+
+function renderAccount() {
+  const me = getMe();
+  if (!me) return;
+  const f = $("#profile-form");
+  f.username.value = me.rec.username; f.display.value = me.rec.display; f.mc.value = me.rec.mc || "";
+  const since = new Date(me.rec.created).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+  $("#acct-lead").textContent = `Signed in as ${me.rec.username} · Member since ${since}`;
+  ["profile", "password"].forEach((n) => say($(`#${n}-msg`), ""));
+}
+
+$("#profile-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target, msg = $("#profile-msg"), me = getMe();
+  if (!me) return;
+  const username = f.username.value.trim(), display = f.display.value.trim(), mc = f.mc.value.trim();
+  if (!USER_RE.test(username)) return say(msg, "Username must be 3–16 letters, numbers or underscores.");
+  if (!display || display.length > 24) return say(msg, "Display name must be 1–24 characters.");
+  if (mc && !USER_RE.test(mc)) return say(msg, "Minecraft username must be 3–16 letters, numbers or underscores.");
+  const users = getUsers(), id = username.toLowerCase();
+  if (id !== me.id && users[id]) return say(msg, "That username is taken.");
+  delete users[me.id];
+  users[id] = { ...me.rec, username, display, mc };
+  if (!saveUsers(users) || !store.set("session", id)) return say(msg, "Couldn't save. Is browser storage blocked?");
+  updateNav(); renderAccount();
+  say(msg, "Saved.", true);
+});
+
+$("#password-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, msg = $("#password-msg"), me = getMe();
+  if (!me) return;
+  if (f.password.value.length < 8) return say(msg, "New password must be at least 8 characters.");
+  if (f.password.value !== f.pw2.value) return say(msg, "New passwords don't match.");
+  if (!canHash()) return say(msg, "This page needs a secure (https) connection.");
+  if ((await hashPw(f.current.value, me.rec.salt)).hash !== me.rec.hash) return say(msg, "Current password is wrong.");
+  const users = getUsers();
+  users[me.id] = { ...me.rec, ...(await hashPw(f.password.value)) };
+  if (!saveUsers(users)) return say(msg, "Couldn't save. Is browser storage blocked?");
+  f.reset();
+  say(msg, "Password changed.", true);
+});
+
+$("#logout-btn").addEventListener("click", () => { store.del("session"); location.hash = "#home"; if (!location.hash || location.hash === "#home") route(); });
+
+let deleteArmed = false;
+$("#delete-btn").addEventListener("click", (e) => {
+  const btn = e.currentTarget, me = getMe();
+  if (!me) return;
+  if (!deleteArmed) {
+    deleteArmed = true; btn.textContent = "Click again to delete forever";
+    setTimeout(() => { deleteArmed = false; btn.textContent = "Delete account"; }, 4000);
+    return;
+  }
+  const users = getUsers(); delete users[me.id]; saveUsers(users);
+  store.del("session"); deleteArmed = false; btn.textContent = "Delete account";
+  location.hash = "#home";
+});
 
 // ---------- Footer year + start ----------
 $("#year").textContent = new Date().getFullYear();
