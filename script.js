@@ -2,6 +2,8 @@
 const SITE_CONFIG = {
   serverIP: "cheerleader-sweet.tun.ply.gg",
   discordInvite: "https://discord.gg/6kV5Tzkcs8",
+  versions: "1.7.x → 26.x",
+  bedrockPort: "19132",
   supportEmail: "iscoolmimi76@gmail.com"
 };
 
@@ -140,12 +142,16 @@ $$("[data-copy]").forEach((btn) => {
   const label = btn.textContent;
   btn.addEventListener("click", async () => {
     let msg = "Copied!";
-    try { await navigator.clipboard.writeText(btn.dataset.copy === "email" ? SITE_CONFIG.supportEmail : SITE_CONFIG.serverIP); }
+    try { await navigator.clipboard.writeText(({ email: SITE_CONFIG.supportEmail, port: SITE_CONFIG.bedrockPort })[btn.dataset.copy] || SITE_CONFIG.serverIP); }
     catch { msg = "Copy by hand"; }
     btn.textContent = msg;
     setTimeout(() => { btn.textContent = label; }, 1800);
   });
 });
+
+// ---------- Versions + Bedrock port ----------
+$$("[data-versions]").forEach((el) => { el.textContent = SITE_CONFIG.versions; });
+$$("[data-port]").forEach((el) => { el.textContent = SITE_CONFIG.bedrockPort; });
 
 // ---------- Support email ----------
 $$("[data-email]").forEach((el) => { el.textContent = SITE_CONFIG.supportEmail; });

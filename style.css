@@ -155,3 +155,9 @@ a.panel:hover{border-color:rgba(44,188,242,.5);transform:translateY(-3px)}
 }
 @media(max-width:560px){.bento{grid-template-columns:1fr}.b-join{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hero h1{font-size:0;line-height:0;background:none;color:inherit;margin:24px 0 20px}
+.logo{display:block;width:min(720px,92%);height:auto;margin:0 auto;filter:drop-shadow(0 14px 44px rgba(44,188,242,.3))}
+.ver{margin-top:16px;font-size:14px;color:var(--mu)}
+.panel p a{color:var(--ac);font-weight:700}
+.people.two .btn{margin-top:18px}
