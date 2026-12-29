@@ -3,7 +3,9 @@ const SITE_CONFIG = {
   serverIP: "cheerleader-sweet.tun.ply.gg",
   discordInvite: "https://discord.gg/6kV5Tzkcs8",
   versions: "1.7.x → 26.x",
+  bedrockIP: "analyzing-silent.tun.ply.gg",
   bedrockPort: "19132",
+  donateLink: "", // paste your donation link here (PayPal, Ko-fi, etc.)
   supportEmail: "iscoolmimi76@gmail.com"
 };
 
@@ -78,15 +80,17 @@ $("#guess-btn").addEventListener("click", newGuess);
 const pages = $$(".page").map((p) => p.id.replace("page-", ""));
 
 function route() {
-  const hash = location.hash.slice(1);
+  const raw = location.hash.slice(1), signup = raw === "signup";
+  const hash = signup ? "login" : raw;
   const page = !hash ? "home" : pages.includes(hash) ? hash : "404";
+  const navKey = signup ? "signup" : page;
   const signedIn = !!getMe();
-  if (page === "account" && !signedIn) { location.replace("#login"); return; }
+  if ((page === "account" || page === "friends") && !signedIn) { location.replace("#login"); return; }
   if (page === "login" && signedIn) { location.replace("#account"); return; }
   updateNav();
   $$(".page").forEach((s) => { s.hidden = s.id !== `page-${page}`; });
   $$("#nav a").forEach((s) => {
-    if (s.dataset.page === page) s.setAttribute("aria-current", "page");
+    if (s.dataset.page === navKey) s.setAttribute("aria-current", "page");
     else s.removeAttribute("aria-current");
   });
   document.title = page === "home"
@@ -94,16 +98,23 @@ function route() {
     : `${page === "404" ? "404" : page[0].toUpperCase() + page.slice(1)} — Tien SMP`;
   if (page === "404") newGuess();
   if (page === "account") renderAccount();
+  if (page === "friends") renderFriends();
+  if (page === "login") authTab(signup ? "signup" : "login");
   closeMenu();
   window.scrollTo(0, 0);
   if (page === "home") drawScene();
 }
 
 // mobile menu
-const menuBtn = $("#menu-btn"), nav = $("#nav");
-function closeMenu() { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+const menuBtn = $("#menu-btn"), nav = $("#nav"), bar = $(".nav-bar");
+function closeMenu() { bar.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.textContent = "Menu"; }
 menuBtn.addEventListener("click", () => {
-  menuBtn.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
+  const open = bar.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.textContent = open ? "Close" : "Menu";
+});
+document.addEventListener("click", (e) => {
+  if (bar.classList.contains("open") && !e.target.closest(".nav-bar, #menu-btn")) closeMenu();
 });
 nav.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
 
@@ -142,7 +153,7 @@ $$("[data-copy]").forEach((btn) => {
   const label = btn.textContent;
   btn.addEventListener("click", async () => {
     let msg = "Copied!";
-    try { await navigator.clipboard.writeText(({ email: SITE_CONFIG.supportEmail, port: SITE_CONFIG.bedrockPort })[btn.dataset.copy] || SITE_CONFIG.serverIP); }
+    try { await navigator.clipboard.writeText(({ email: SITE_CONFIG.supportEmail, port: SITE_CONFIG.bedrockPort, bedrock: SITE_CONFIG.bedrockIP })[btn.dataset.copy] || SITE_CONFIG.serverIP); }
     catch { msg = "Copy by hand"; }
     btn.textContent = msg;
     setTimeout(() => { btn.textContent = label; }, 1800);
@@ -151,6 +162,7 @@ $$("[data-copy]").forEach((btn) => {
 
 // ---------- Versions + Bedrock port ----------
 $$("[data-versions]").forEach((el) => { el.textContent = SITE_CONFIG.versions; });
+$$("[data-bedrock-ip]").forEach((el) => { el.textContent = SITE_CONFIG.bedrockIP; });
 $$("[data-port]").forEach((el) => { el.textContent = SITE_CONFIG.bedrockPort; });
 
 // ---------- Support email ----------
@@ -189,6 +201,8 @@ function updateNav() {
   a.href = me ? "#account" : "#login";
   a.dataset.page = me ? "account" : "login";
   a.textContent = me ? me.rec.display : "Log in";
+  $("#nav-friends").hidden = !me;
+  $("#nav-signup").hidden = !!me;
 }
 
 function authTab(t) {
@@ -197,8 +211,8 @@ function authTab(t) {
     $(`#tab-${n}`).setAttribute("aria-pressed", String(n === t));
   });
 }
-$("#tab-login").addEventListener("click", () => authTab("login"));
-$("#tab-signup").addEventListener("click", () => authTab("signup"));
+$("#tab-login").addEventListener("click", () => { location.hash = "#login"; });
+$("#tab-signup").addEventListener("click", () => { location.hash = "#signup"; });
 
 $("#signup-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -286,6 +300,56 @@ $("#delete-btn").addEventListener("click", (e) => {
   store.del("session"); deleteArmed = false; btn.textContent = "Delete account";
   location.hash = "#home";
 });
+
+// ---------- Friends (saved in this browser, per account) ----------
+function saveFriends(list) {
+  const me = getMe();
+  if (!me) return false;
+  const users = getUsers();
+  users[me.id] = { ...me.rec, friends: list };
+  return saveUsers(users);
+}
+function renderFriends() {
+  const me = getMe();
+  if (!me) return;
+  const friends = me.rec.friends || [];
+  $("#friends-list").replaceChildren(...friends.map((name) => {
+    const li = document.createElement("li");
+    const av = document.createElement("span"); av.className = "f-av"; av.textContent = name[0].toUpperCase();
+    const nm = document.createElement("span"); nm.className = "f-name"; nm.textContent = name;
+    const rm = document.createElement("button");
+    rm.type = "button"; rm.className = "btn ghost sm"; rm.textContent = "Remove";
+    rm.setAttribute("aria-label", `Remove ${name}`);
+    rm.addEventListener("click", () => {
+      saveFriends((getMe().rec.friends || []).filter((n) => n !== name));
+      renderFriends();
+    });
+    li.append(av, nm, rm);
+    return li;
+  }));
+  $("#friends-empty").hidden = friends.length > 0;
+  $("#friends-count").textContent = friends.length ? `· ${friends.length}` : "";
+  say($("#friend-msg"), "");
+}
+$("#friend-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target, msg = $("#friend-msg"), me = getMe();
+  if (!me) return;
+  const name = f.friend.value.trim(), friends = me.rec.friends || [];
+  const same = (n) => n && n.toLowerCase() === name.toLowerCase();
+  if (!USER_RE.test(name)) return say(msg, "Enter a Minecraft username (3–16 letters, numbers or underscores).");
+  if (same(me.rec.username) || same(me.rec.mc)) return say(msg, "That's you!");
+  if (friends.some(same)) return say(msg, "Already in your list.");
+  if (friends.length >= 100) return say(msg, "Your friends list is full (100).");
+  if (!saveFriends([...friends, name])) return say(msg, "Couldn't save. Is browser storage blocked?");
+  renderFriends(); f.reset();
+  say(msg, `Added ${name}.`, true);
+});
+
+// ---------- Donate ----------
+const donate = $("#donate-link");
+if (SITE_CONFIG.donateLink) donate.href = SITE_CONFIG.donateLink;
+else { donate.removeAttribute("href"); donate.classList.add("off"); donate.setAttribute("aria-disabled", "true"); donate.textContent = "Link coming soon"; }
 
 // ---------- Footer year + start ----------
 $("#year").textContent = new Date().getFullYear();

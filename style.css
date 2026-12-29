@@ -140,13 +140,6 @@ a.panel:hover{border-color:rgba(44,188,242,.5);transform:translateY(-3px)}
 .btn.danger{background:rgba(255,93,93,.14);color:#ffa3a3;border:1px solid rgba(255,93,93,.4);box-shadow:none}
 .acct .panel p{margin-bottom:18px}
 
-@media(max-width:1100px){
-  .menu-btn{display:inline-flex}
-  .nav{display:none;position:absolute;top:78px;left:clamp(12px,3vw,24px);right:clamp(12px,3vw,24px);flex-direction:column;align-items:stretch;gap:2px;padding:12px;background:rgba(11,18,32,.96);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-  .nav.open{display:flex}
-  .nav a{padding:14px 16px;border-radius:14px}
-  .nav .nav-cta{margin:8px 0 0;text-align:center}
-}
 @media(max-width:960px){.bento{grid-template-columns:repeat(2,1fr)}.b-join{grid-row:span 1}}
 @media(max-width:760px){
   .people,.people.two,.about,.steps{grid-template-columns:1fr}
@@ -161,3 +154,37 @@ a.panel:hover{border-color:rgba(44,188,242,.5);transform:translateY(-3px)}
 .ver{margin-top:16px;font-size:14px;color:var(--mu)}
 .panel p a{color:var(--ac);font-weight:700}
 .people.two .btn{margin-top:18px}
+.people.two h2[data-bedrock-ip]{font:700 18px/1.4 var(--mono);letter-spacing:0;overflow-wrap:anywhere}
+
+.nav a[hidden]{display:none}
+.nav .nav-signup{background:#fff;color:var(--on);font-weight:800}
+.nav .nav-signup:hover,.nav .nav-signup[aria-current=page]{background:#dff4ff;color:var(--on)}
+.title .emoji{-webkit-text-fill-color:initial;background:none}
+.donate .btn{margin-top:22px}
+.btn.off{opacity:.5;pointer-events:none;box-shadow:none}
+.count{margin-left:6px;font:600 14px var(--sans);color:var(--mu)}
+.flist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.flist li{display:flex;align-items:center;gap:14px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px}
+.f-av{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#2cbcf2,#5ccf45);color:var(--on);font:800 18px var(--head)}
+.f-name{flex:1;font:600 16px var(--mono);overflow-wrap:anywhere}
+.btn.sm{padding:9px 16px;font-size:13px}
+
+/* right-hand sidebar */
+body{margin-right:248px}
+.nav-bar{position:fixed;top:0;right:0;bottom:0;width:248px;padding:14px;pointer-events:auto}
+.nav-in{height:100%;max-width:none;margin:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:18px;padding:22px 12px;border-radius:26px}
+.brand{padding:0 10px}
+.nav{flex:1;flex-direction:column;align-items:stretch;gap:2px;overflow-y:auto}
+.nav a{padding:11px 14px;border-radius:14px}
+.nav .nav-account{max-width:none;margin-top:auto}
+.nav .nav-cta,.nav .nav-signup{margin:6px 0 0;text-align:center}
+.hero{margin-top:0;padding-top:96px}
+html{scroll-padding-top:24px}
+@media(max-width:900px){
+  body{margin-right:0}
+  .hero{padding-top:110px}
+  .menu-btn{display:inline-flex;position:fixed;top:14px;right:14px;z-index:41;background:rgba(14,22,40,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .nav-bar{width:min(300px,88vw);z-index:40;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+  .nav-bar.open{transform:none;visibility:visible}
+  .nav-in{padding-top:70px;background:rgba(11,18,32,.97);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+}
