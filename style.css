@@ -193,3 +193,4 @@ html{scroll-padding-top:24px}
 .mod p:not(.role){margin-bottom:24px}
 .mod .btn{align-self:flex-start;margin-top:auto}
 .mod p.meta{margin:-10px 0 24px;font-size:13.5px}
+.people .panel>.btn.sm{margin-top:18px}
