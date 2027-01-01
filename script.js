@@ -7,8 +7,8 @@ const SITE_CONFIG = {
   bedrockPort: "19132",
   donateLink: "", // paste your donation link here (PayPal, Ko-fi, etc.)
   mods: [
-    // "file" = a .jar inside the "mods" folder (downloads from this site), "url" = an outside link
-    { tag: "Required", name: "Tcoins Shop Client", desc: "Our custom companion client with a searchable Tcoins shop screen.", needs: "Made for Minecraft 26.4 with Fabric. Also needs Fabric API and Fabric Language Kotlin (Java 25).", file: "mods/tien-mod.jar" },
+    // "file" = a .jar uploaded next to index.html (downloads from this site), "url" = an outside link
+    { tag: "Required", name: "Tcoins Shop Client", desc: "Our custom companion client with a searchable Tcoins shop screen.", needs: "Made for Minecraft 26.4 with Fabric. Also needs Fabric API and Fabric Language Kotlin (Java 25).", file: "tien-mod.jar" },
     { tag: "Voice chat", name: "Simple Voice Chat", desc: "Proximity voice chat: hear and talk to the players near you. Press V in game to open its settings.", url: "https://modrinth.com/plugin/simple-voice-chat" },
     { tag: "Optional", name: "ViaFabricPlus", desc: "A Fabric mod that lets a newer Minecraft client join servers running older versions, with fixes that make older versions feel like they used to. It only runs on the newest Minecraft client version.", url: "https://modrinth.com/mod/viafabricplus" }
   ],
