@@ -188,3 +188,8 @@ html{scroll-padding-top:24px}
   .nav-bar.open{transform:none;visibility:visible}
   .nav-in{padding-top:70px;background:rgba(11,18,32,.97);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 }
+
+.mod{display:flex;flex-direction:column}
+.mod p:not(.role){margin-bottom:24px}
+.mod .btn{align-self:flex-start;margin-top:auto}
+.mod p.meta{margin:-10px 0 24px;font-size:13.5px}

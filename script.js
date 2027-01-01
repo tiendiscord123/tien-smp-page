@@ -6,6 +6,12 @@ const SITE_CONFIG = {
   bedrockIP: "analyzing-silent.tun.ply.gg",
   bedrockPort: "19132",
   donateLink: "", // paste your donation link here (PayPal, Ko-fi, etc.)
+  mods: [
+    // "file" = a .jar inside the "mods" folder (downloads from this site), "url" = an outside link
+    { tag: "Required", name: "Tcoins Shop Client", desc: "Our custom companion client with a searchable Tcoins shop screen.", needs: "Made for Minecraft 26.4 with Fabric. Also needs Fabric API and Fabric Language Kotlin (Java 25).", file: "mods/tien-mod.jar" },
+    { tag: "Voice chat", name: "Simple Voice Chat", desc: "Proximity voice chat: hear and talk to the players near you. Press V in game to open its settings.", url: "https://modrinth.com/plugin/simple-voice-chat" },
+    { tag: "Optional", name: "ViaFabricPlus", desc: "A Fabric mod that lets a newer Minecraft client join servers running older versions, with fixes that make older versions feel like they used to. It only runs on the newest Minecraft client version.", url: "https://modrinth.com/mod/viafabricplus" }
+  ],
   supportEmail: "iscoolmimi76@gmail.com"
 };
 
@@ -350,6 +356,23 @@ $("#friend-form").addEventListener("submit", (e) => {
 const donate = $("#donate-link");
 if (SITE_CONFIG.donateLink) donate.href = SITE_CONFIG.donateLink;
 else { donate.removeAttribute("href"); donate.classList.add("off"); donate.setAttribute("aria-disabled", "true"); donate.textContent = "Link coming soon"; }
+
+// ---------- Mods page ----------
+SITE_CONFIG.mods.forEach((m) => {
+  const card = document.createElement("article");
+  card.className = "panel mod";
+  const tag = document.createElement("p"); tag.className = "role"; tag.textContent = m.tag;
+  const name = document.createElement("h2"); name.textContent = m.name;
+  const desc = document.createElement("p"); desc.textContent = m.desc;
+  const btn = document.createElement("a"); btn.className = "btn"; btn.textContent = "Download";
+  if (m.file) { btn.href = m.file; btn.setAttribute("download", ""); }
+  else if (m.url) { btn.href = m.url; btn.target = "_blank"; btn.rel = "noopener noreferrer"; }
+  else { btn.classList.add("off"); btn.setAttribute("aria-disabled", "true"); btn.textContent = "Download coming soon"; }
+  card.append(tag, name, desc);
+  if (m.needs) { const meta = document.createElement("p"); meta.className = "meta"; meta.textContent = m.needs; card.append(meta); }
+  card.append(btn);
+  $("#mods-list").append(card);
+});
 
 // ---------- Footer year + start ----------
 $("#year").textContent = new Date().getFullYear();
